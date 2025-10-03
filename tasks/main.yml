@@ -1,0 +1,16 @@
+- name: start an instance with a public IP address
+  amazon.aws.ec2_instance:
+    name: "public-compute-instance"
+    key_name: "ansibleKey"
+    region: us-east-1
+    #vpc_subnet_id: subnet-5ca1ab1e
+    instance_type: t2.micro
+    security_group: sg-0ff43543e06ddb757
+    aws_access_key: "{{ aws_access_key }}"
+    aws_secret_key: "{{ aws_secret_key }}"
+    network_interfaces:
+      - assign_public_ip: true
+    image_id: ami-0360c520857e3138f
+    tags:
+      Environment: plant
+
